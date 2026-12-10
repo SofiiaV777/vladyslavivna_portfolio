@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панченко Софія — Портфоліо учениці 11 класу</title>
+    <!-- Підключаємо сучасний шрифт Inter -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        /* Базові налаштування та змінні кольорів */
+        :root {
+            --bg-color: #f6f5fa;
+            --card-bg: #ffffff;
+            --text-main: #1e1b2e;
+            --text-muted: #646175;
+            --accent: #7c3aed;
+            --accent-light: #f3e8ff;
+            --border-color: #e6e2f2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        /* Головний контейнер по центру екрана */
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Спільний стиль для всіх карток */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 32px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.04);
+        }
+
+        /* Головний блок (Hero) */
+        .badge {
+            display: inline-block;
+            background-color: var(--accent-light);
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .highlight {
+            color: var(--accent);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 650px;
+        }
+
+        /* Секція інтересів */
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tag {
+            background-color: var(--bg-color);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .tag:hover {
+            transform: translateY(-2px);
+            background-color: var(--accent-light);
+            border-color: var(--accent);
+        }
+
+        /* Секція 3 улюблених сайтів */
+        .sites-section h2 {
+            margin-bottom: 16px;
+            padding-left: 4px;
+        }
+
+        .sites-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .site-card {
+            text-decoration: none;
+            color: inherit;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .site-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(124, 58, 237, 0.12);
+            border-color: var(--accent);
+        }
+
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .site-icon {
+            font-size: 1.8rem;
+        }
+
+        .arrow {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .site-card:hover .arrow {
+            color: var(--accent);
+            transform: translate(3px, -3px);
+        }
+
+        .site-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .site-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Підвал */
+        .footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 16px;
+        }
+
+        /* Адаптивність для мобільних телефонів */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .sites-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        <!-- Головна картка (Привітання) -->
+        <header class="card hero-card">
+            <div class="badge">Випускниця 2027 • 11 клас</div>
+            <h1>Привіт, я <span class="highlight">Панченко Софія</span> ✨</h1>
+            <p class="subtitle">
+                Учениця 11 класу. Люблю активний спосіб життя, створюю контент для соцмереж та надихаюся новими маршрутами під час подорожей.
+            </p>
+        </header>
+
+        <!-- Секція: Про мої інтереси -->
+        <section class="card interests-card">
+            <h2>Мої інтереси та хобі</h2>
+            <p class="section-desc">Те, що заряджає мене енергією у вільний від навчання час:</p>
+            <div class="tags-container">
+                <div class="tag">🧘‍♀️ Стретчинг та спорт</div>
+                <div class="tag">📸 Ведення Instagram</div>
+                <div class="tag">🎬 Створення відео для TikTok</div>
+                <div class="tag">🇺🇦 Подорожі Україною</div>
+                <div class="tag">✈️ Мандрівки Європою</div>
+            </div>
+        </section>
+
+        <!-- Секція: 3 улюблені сайти для навчання -->
+        <section class="sites-section">
+            <h2>Топ-3 сайти для навчання</h2>
+            <div class="sites-grid">
+                
+                <!-- Сайт 1 -->
+                <a href="https://prometheus.org.ua" target="_blank" class="card site-card">
+                    <div class="site-header">
+                        <span class="site-icon">🎓</span>
+                        <span class="arrow">↗</span>
+                    </div>
+                    <h3>Prometheus</h3>
+                    <p>Українська освітня платформа з безкоштовними курсами для підготовки до НМТ, саморозвитку та опанування нових навичок.</p>
+                </a>
+
+                <!-- Сайт 2 -->
+                <a href="https://quizlet.com" target="_blank" class="card site-card">
+                    <div class="site-header">
+                        <span class="site-icon">🗂️</span>
+                        <span class="arrow">↗</span>
+                    </div>
+                    <h3>Quizlet</h3>
+                    <p>Незамінний сайт з інтерактивними картками, щоб легко запам'ятовувати іноземні слова, дати з історії та терміни.</p>
+                </a>
+
+                <!-- Сайт 3 -->
+                <a href="https://canva.com" target="_blank" class="card site-card">
+                    <div class="site-header">
+                        <span class="site-icon">🎨</span>
+                        <span class="arrow">↗</span>
+                    </div>
+                    <h3>Canva</h3>
+                    <p>Чудовий інструмент як для створення стильних шкільних презентацій, так і для оформлення візуалу в соцмережах.</p>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Підвал сайту -->
+        <footer class="footer">
+            <p>© 2026 Панченко Софія. Зроблено власноруч на HTML & CSS.</p>
+        </footer>
+    </main>
+
+</body>
+</html>
